@@ -277,7 +277,7 @@ h2 { font-size: var(--fs-h2); line-height: 1.25; font-weight: 800; letter-spacin
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
 }
 .media img { position: absolute; border: 1px solid var(--line); background: var(--bg); transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
-.media .desk { left: 7%; top: 9%; width: 98%; border-radius: 6px; }
+.media .desk { left: 7%; top: 9%; width: 86%; border-radius: 6px; }
 .media .phone { width: 27%; border-radius: 12px; }
 .media--trio .phone:nth-of-type(1) { left: 7%; top: 15%; }
 .media--trio .phone:nth-of-type(2) { left: 36.5%; top: 8%; }
