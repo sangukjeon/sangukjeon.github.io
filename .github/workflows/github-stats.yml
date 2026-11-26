@@ -1,0 +1,50 @@
+# 매일 GitHub 기여 · 저장소 · 언어 숫자를 받아 data/github.json 을 고친다.
+# 숫자가 그대로면 커밋하지 않는다. 손으로 돌리려면 Actions 탭 → "GitHub 숫자 갱신" → Run workflow.
+name: GitHub 숫자 갱신
+
+on:
+  schedule:
+    - cron: "0 21 * * *" # 매일 한국 시간 06:00
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: github-stats
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      # 기본 GITHUB_TOKEN 으로는 비공개 저장소 기여 수가 빠져 숫자가 줄 수 있어요.
+      # 그래서 Settings → Secrets and variables → Actions 에 GH_STATS_TOKEN 이 있을 때만 숫자를 받아요.
+      HAS_STATS_TOKEN: ${{ secrets.GH_STATS_TOKEN != '' }}
+    steps:
+      - name: 토큰이 없으면 건너뛰기
+        if: env.HAS_STATS_TOKEN != 'true'
+        run: echo "::notice::GH_STATS_TOKEN 이 없어 숫자를 받지 않았어요. 사이트는 data/github.json 의 마지막 숫자를 그대로 보여 줘요."
+      - uses: actions/checkout@v4
+        if: env.HAS_STATS_TOKEN == 'true'
+      - uses: actions/setup-node@v4
+        if: env.HAS_STATS_TOKEN == 'true'
+        with:
+          node-version: 20
+      - name: 숫자 받기
+        if: env.HAS_STATS_TOKEN == 'true'
+        run: node tools/update_github.mjs
+        env:
+          GH_STATS_TOKEN: ${{ secrets.GH_STATS_TOKEN }}
+      - name: 바뀌었으면 커밋
+        if: env.HAS_STATS_TOKEN == 'true'
+        run: |
+          if git diff --quiet -- data/github.json; then
+            echo "바뀐 숫자가 없어요."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/github.json
+          git commit -m "GitHub 숫자 갱신"
+          git push

@@ -1,0 +1,4 @@
+# 그림을 WebP로 줄이고 Pretendard 글꼴을 사이트에 쓰인 글자만 남기는 도구 (사이트 자체는 쓰지 않아요)
+Pillow==11.3.0
+fonttools==4.59.0
+brotli==1.1.0

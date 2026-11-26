@@ -1,0 +1,8 @@
+# 펠로바 체크포인트(파일 사본)와 Claude 설정은 배포하지 않아요
+.pelova/
+.claude/
+# 그림·글꼴을 만들 때만 쓰는 임시 파일
+tools/.venv/
+tools/src/
+__pycache__/
+.env
