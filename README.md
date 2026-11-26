@@ -79,6 +79,7 @@ sangukjeon.github.io/
 ├─ assets/
 │  ├─ img/             화면 그림 (.webp)
 │  ├─ fonts/           sanguk-sans.woff2 · OFL.txt
+│  ├─ video/           홍보 영상 (DOTCI · 펠로바, 소리 없음) · 첫 화면 그림
 │  ├─ favicon.svg      탭 아이콘
 │  └─ og-card.png      링크 미리보기 그림 (1200×630)
 ├─ data/github.json    GitHub 기여 · 저장소 · 언어 숫자

@@ -305,7 +305,10 @@
     function close() { if (typeof dlg.close === "function") dlg.close(); else dlg.removeAttribute("open"); }
     dlg.addEventListener("click", function (e) { if (e.target === dlg) close(); });
     $$("[data-close]", dlg).forEach(function (b) { b.addEventListener("click", close); });
-    dlg.addEventListener("close", function () { if (lastTrigger) lastTrigger.focus(); });
+    dlg.addEventListener("close", function () {
+      $$("video", dlg).forEach(function (v) { v.pause(); });
+      if (lastTrigger) lastTrigger.focus();
+    });
   });
 
   /* ---------- 7. 메일 주소 복사 ---------- */

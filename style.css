@@ -467,6 +467,7 @@ dialog.pd[open] { display: flex; flex-direction: column; animation: pd-in .22s e
 .pd-close { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border: 1px solid var(--line); border-radius: var(--radius); background: transparent; color: var(--text); cursor: pointer; font-size: 1.125rem; }
 .pd-close:hover { background: var(--surface); }
 .pd-body { padding: 24px; display: grid; grid-auto-rows: max-content; gap: 28px; overflow-y: auto; overscroll-behavior: contain; min-height: 0; }
+.pd-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
 .gallery { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x proximity; }
 .gallery img { flex: none; height: 340px; width: auto; max-width: none; border-radius: var(--radius); border: 1px solid var(--line); scroll-snap-align: start; background: var(--surface); }
 .pd-cols { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 32px; }
