@@ -52,7 +52,7 @@ def make_images() -> None:
 
 def site_text() -> str:
     text = ""
-    for name in ("index.html", "app.js"):
+    for name in ("index.html", "app.js", "tools/resume.html"):
         text += (ROOT / name).read_text(encoding="utf-8")
     text = re.sub(r"<svg[\s\S]*?</svg>", " ", text)  # 아이콘 경로 숫자는 빼도 됨 (어차피 ASCII)
     return text

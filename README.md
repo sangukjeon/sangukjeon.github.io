@@ -81,9 +81,10 @@ sangukjeon.github.io/
 │  ├─ fonts/           sanguk-sans.woff2 · OFL.txt
 │  ├─ video/           홍보 영상 (DOTCI · 펠로바, 소리 없음) · 첫 화면 그림
 │  ├─ favicon.svg      탭 아이콘
-│  └─ og-card.png      링크 미리보기 그림 (1200×630)
+│  ├─ og-card.png      링크 미리보기 그림 (1200×630)
+│  └─ resume.pdf       이력서 (A4 한 장)
 ├─ data/github.json    GitHub 기여 · 저장소 · 언어 숫자
-├─ tools/              make_assets.py (그림 · 글꼴), update_github.mjs (GitHub 숫자)
+├─ tools/              make_assets.py (그림 · 글꼴), update_github.mjs (GitHub 숫자), resume.html (이력서 원본)
 └─ .github/workflows/  github-stats.yml (매일 숫자 갱신)
 ```
 
@@ -112,6 +113,7 @@ python -m http.server 5179
   ```powershell
   $env:GH_STATS_TOKEN = gh auth token; node tools/update_github.mjs
   ```
+- **이력서를 고칠 때**는 `tools/resume.html`을 고치고 Chrome으로 열어 인쇄 → PDF로 저장(A4, 여백 없음, 배경 그래픽 켜기)해서 `assets/resume.pdf`를 바꿔요. 새 글자를 넣었다면 글꼴부터 다시 만들어요.
 - 바꾼 뒤에는 펠로바 `pelova_design_check` → `pelova_gate`로 점검해요.
 
 </details>

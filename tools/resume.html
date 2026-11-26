@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>전상욱 이력서</title>
+<meta name="robots" content="noindex">
+<!--
+  assets/resume.pdf 의 원본이에요. 고친 뒤 브라우저(Chrome)로 열고
+  인쇄 → 대상 'PDF로 저장', 용지 A4, 여백 '없음', '배경 그래픽' 켜기로 저장해요.
+  글자를 새로 넣었다면 먼저 python tools/make_assets.py font 로 글꼴을 다시 만들어요.
+-->
+<style>
+@font-face { font-family: "Sanguk Sans"; src: url("../assets/fonts/sanguk-sans.woff2") format("woff2"); font-weight: 45 920; }
+@page { size: A4; margin: 0; }
+:root { --text: #18181B; --sub: #626A78; --line: #E4E7EC; --accent: #2563EB; --soft: #EFF4FF; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: "Sanguk Sans", sans-serif; color: var(--text); font-size: 11pt; line-height: 1.45; letter-spacing: -0.01em; word-break: keep-all; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 210mm; height: 297mm; padding: 12mm 15mm 11mm; display: flex; flex-direction: column; gap: 3.6mm; overflow: hidden; }
+header { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 6mm; padding-bottom: 3.5mm; border-bottom: 1.6pt solid var(--text); }
+h1 { margin: 0; font-size: 25pt; line-height: 1.05; font-weight: 800; letter-spacing: -0.03em; }
+h1 .dot { color: var(--accent); }
+h1 small { font-size: 11pt; font-weight: 600; color: var(--sub); letter-spacing: 0; margin-left: 2.5mm; }
+.intro { margin: 1.8mm 0 0; color: var(--sub); }
+.contact { margin: 0; text-align: right; font-size: 10pt; line-height: 1.55; }
+.contact b { font-weight: 700; color: var(--text); }
+section { display: grid; grid-template-columns: 23mm 1fr; gap: 0 4mm; }
+h2 { margin: 0; padding-top: .5mm; font-size: 9pt; font-weight: 700; letter-spacing: .04em; color: var(--accent); }
+ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1mm; }
+li { display: grid; grid-template-columns: 19mm 1fr; gap: 0 3mm; }
+.when { color: var(--sub); font-size: 10pt; font-variant-numeric: tabular-nums; padding-top: .2mm; }
+.what b { font-weight: 700; }
+.what .s { color: var(--sub); }
+.prize { color: var(--accent); font-weight: 700; }
+.proj li { grid-template-columns: 35mm 1fr; }
+.proj .name { font-weight: 700; }
+.proj .name span { display: block; font-weight: 500; font-size: 9pt; color: var(--sub); white-space: nowrap; }
+.tech { color: var(--sub); font-size: 9.5pt; }
+.skills li { grid-template-columns: 35mm 1fr; }
+.skills .name { font-weight: 700; }
+footer { margin-top: auto; padding-top: 2.5mm; border-top: 1px solid var(--line); display: flex; justify-content: space-between; color: var(--sub); font-size: 9pt; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div>
+      <h1>전상욱<span class="dot">.</span><small>Sanguk Jeon</small></h1>
+      <p class="intro">하드웨어부터 소프트웨어, 인프라까지 직접 만들어 보며 배우는 학생 개발자예요.<br>가까운 불편에서 시작해서, 만든 것은 운영까지 직접 해요.</p>
+    </div>
+    <p class="contact">
+      <b>jeonsanguk1217@gmail.com</b><br>
+      github.com/sangukjeon<br>
+      sangukjeon.github.io
+    </p>
+  </header>
+
+  <section>
+    <h2>학력 · 교육</h2>
+    <ul>
+      <li><span class="when">2026.03 –</span><span class="what"><b>우송대학교</b> 26학번</span></li>
+      <li><span class="when">2026.11 –</span><span class="what"><b>대전 코디세이 AI 올인원 1기</b> <span class="s">입학연수 · Python, Git, Linux, Docker</span></span></li>
+      <li><span class="when">2026 여름</span><span class="what"><b>북경이공대학교 여름학기 수료</b> <span class="s">Beijing Institute of Technology · 중국 베이징</span></span></li>
+      <li><span class="when">2021</span><span class="what">KAIST 사이버영재교육 C 언어 1레벨 수료</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>수상</h2>
+    <ul>
+      <li><span class="when">2026.11.06</span><span class="what"><span class="prize">1위</span> · 2026 비교과 연계 창의융합 협력학습 경진대회 <span class="s">우송대학교 · DOTCI</span></span></li>
+      <li><span class="when">2026.11.12</span><span class="what"><span class="prize">우수상</span> · 2026 대전 창업 One 클럽 AI 바이브코딩 아이디어 경진대회 <span class="s">한남대 HUSS 사업단 · Floe</span></span></li>
+      <li><span class="when">2026 상반기</span><span class="what"><span class="prize">단정상(2등)</span> · SW중심대학 오픈소스 AI·SW활용 경진대회 <span class="s">우송대학교 · 감정 일기장</span></span></li>
+    </ul>
+  </section>
+
+  <section class="proj">
+    <h2>프로젝트</h2>
+    <ul>
+      <li><span class="name">펠로바 PELOVA<span>2026 · 기획·디자인·개발</span></span><span class="what">코드를 몰라도 AI와 함께 앱을 만드는 데스크톱 AI IDE. 디자인 기준과 보안 점검을 기본으로 둬요. <span class="tech">TypeScript · Claude Code · MCP · pelova.kr</span></span></li>
+      <li><span class="name">DOTCI<span>2026.11 · 3인 팀 총괄·개발</span></span><span class="what">캠퍼스의 그 장소에 도착해야 쪽지가 열리는 위치 기반 웹 서비스. 잠긴 쪽지는 서버가 본문을 보내지 않아요. <span class="tech">React 19 · FastAPI · PostgreSQL · pytest 41개</span></span></li>
+      <li><span class="name">Floe<span>2026.11 · 본선 발표</span></span><span class="what">AI에게 코드를 맡기는 사람이 끝까지 만들도록 길을 안내하는 데스크톱 앱. 본선 발표 구성과 예상 질문을 맡았어요. <span class="tech">Electron · Node.js · Claude</span></span></li>
+      <li><span class="name">감정 일기장<span>2026 상반기 · 프로토타입</span></span><span class="what">일기를 KNU 한국어 감성사전으로 다섯 감정 점수로 나눠 보여 주는 소셜 일기 웹앱. <span class="tech">JavaScript · FastAPI · Supabase</span></span></li>
+      <li><span class="name">우송대 오늘의 학식<span>2026.11 · 1인</span></span><span class="what">GitHub Actions가 하루 네 번 식단을 모아 JSON으로 내는 서버 없는 학식 웹과 공개 API. <span class="tech">Node.js · GitHub Actions · Pages</span></span></li>
+      <li><span class="name">코디세이 Q&amp;A 허브<span>2026.11 · 2인</span></span><span class="what">공지 25건과 문답 83개를 검색 · 챗봇으로 찾게 정리한 비공식 안내 사이트. <span class="tech">HTML · CSS · JS</span></span></li>
+      <li><span class="name">윤상문고<span>2026.11 · 팀 과제</span></span><span class="what">Java Swing 서점을 JSP/Servlet MVC 웹 서점으로 옮기고 주문 · 관리자 · 소셜 로그인을 더했어요. <span class="tech">Java 17 · Tomcat · MySQL</span></span></li>
+      <li><span class="name">AI TrustMark<span>2026.09 · 해커톤 참가팀</span></span><span class="what">AI 답변의 채점 결과와 근거를 블록체인에 고정해 인증 마크로 공개하는 플랫폼. <span class="tech">Solidity · Hardhat</span></span></li>
+    </ul>
+  </section>
+
+  <section class="skills">
+    <h2>기술</h2>
+    <ul>
+      <li><span class="name">언어</span><span>JavaScript · Python · Java · TypeScript · HTML · CSS · C · C++ · Solidity</span></li>
+      <li><span class="name">웹 · 데이터</span><span>React · FastAPI · Node.js · JSP/Servlet · PostgreSQL · Supabase · MySQL · Vercel</span></li>
+      <li><span class="name">하드웨어 · 인프라</span><span>Arduino · Raspberry Pi · Linux · Docker · GitHub Actions · Git · Proxmox</span></li>
+      <li><span class="name">AI 도구</span><span>Claude Code · MCP</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>활동</h2>
+    <ul>
+      <li><span class="when">2026.11.05</span><span class="what">컴퓨터공학전공 학술제 DOTCI 출품 <span class="s">총괄·개발</span></span></li>
+      <li><span class="when">2026.09</span><span class="what">WEB3 시대의 블록체인AI 융합해커톤 참가 <span class="s">충남대학교 · AI TrustMark</span></span></li>
+      <li><span class="when">2019 – 21</span><span class="what">몽실학교 메이커(심화) 아두이노 작품 제작 · 삼성 주니어 SW 창작대회 참가(2021)</span></li>
+    </ul>
+  </section>
+
+  <footer><span>포트폴리오 · 화면과 자세한 기록 → sangukjeon.github.io</span><span>2026.11</span></footer>
+</div>
+</body>
+</html>

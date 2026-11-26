@@ -270,6 +270,8 @@ h2 { font-size: var(--fs-h2); line-height: 1.25; font-weight: 800; letter-spacin
 .project { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
 .project--wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 56px); align-items: center; }
 .project--wide .media { order: 2; aspect-ratio: 16 / 10.5; }
+.project--flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.project--flip .media { order: 0; }
 .project-body { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 
 .media {
