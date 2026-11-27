@@ -130,6 +130,6 @@ python -m http.server 5179
 
 <div align="center">
 <sub>
-© 2026 전상욱 · 예전 사이트(2021)는 <a href="https://sangukjeon.github.io/PortfolioSite/">PortfolioSite</a>에 그대로 있어요.
+© 2026 전상욱 · 예전 사이트(2021)가 있던 <a href="https://github.com/sangukjeon/PortfolioSite">PortfolioSite</a> 저장소는 보관해 두었어요.
 </sub>
 </div>
