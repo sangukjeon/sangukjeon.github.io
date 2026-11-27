@@ -231,10 +231,10 @@ h1, h2, h3, h4, .section-desc, .badge, .award-org, .event .what, .lang-list li {
   display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
   gap: 24px 40px; margin-bottom: clamp(40px, 5vw, 64px);
 }
-.section-head > div { min-width: 0; max-width: 44rem; }
+.section-head > div { min-width: 0; max-width: 46rem; }
 .section-head .kicker { margin-bottom: 12px; }
 h2 { font-size: var(--fs-h2); line-height: 1.25; font-weight: 800; letter-spacing: -0.035em; margin: 0; }
-.section-desc { color: var(--sub); margin: 14px 0 0; max-width: 40em; }
+.section-desc { color: var(--sub); margin: 14px 0 0; max-width: 46em; }
 
 /* ---------- 소개 ---------- */
 .about-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); }
