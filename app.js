@@ -72,6 +72,8 @@
     catChips.forEach(function (c) { c.setAttribute("aria-pressed", String(c.getAttribute("data-filter-cat") === state.cat)); });
     techChips.forEach(function (c) { c.setAttribute("aria-pressed", String(c.getAttribute("data-tech-filter") === state.tech)); });
     if (featuredEmpty) featuredEmpty.hidden = shown > 0;
+    // 큰 카드 묶음 · 다른 프로젝트 묶음에 보이는 카드가 없으면 묶음(제목 포함)을 숨긴다
+    $$("[data-project-group]").forEach(function (g) { g.hidden = !$("[data-project]:not([hidden])", g); });
 
     var label = [];
     if (state.cat !== "all") label.push(catNames[state.cat]);
@@ -113,11 +115,40 @@
   });
   applyFilter();
 
+  /* ---------- 3-1. 더 보기 / 접기 (문제 해결 기록 4~6번 · 2019~2021 이력) ----------
+     스크립트가 없으면 전부 펼친 채로 보이도록, 숨기기는 여기서만 한다. */
+  var moreSetters = {};
+  $$("[data-more-toggle]").forEach(function (btn) {
+    var key = btn.getAttribute("data-more-toggle");
+    var targets = $$('[data-more="' + key + '"]');
+    var label = $(".more-label", btn);
+    if (!targets.length || !label) return;
+    var countSel = btn.getAttribute("data-count");
+    var n = countSel ? targets.reduce(function (sum, t) { return sum + $$(countSel, t).length; }, 0) : targets.length;
+    var openText = (btn.getAttribute("data-open-text") || "더 보기").replace("{n}", String(n));
+    var closeText = btn.getAttribute("data-close-text") || "접기";
+    function set(open) {
+      targets.forEach(function (t) { t.hidden = !open; });
+      btn.setAttribute("aria-expanded", String(open));
+      label.textContent = open ? closeText : openText;
+    }
+    set(false);
+    btn.hidden = false;
+    btn.addEventListener("click", function () {
+      var open = btn.getAttribute("aria-expanded") !== "true";
+      set(open);
+      if (!open) btn.scrollIntoView({ block: "nearest" });
+    });
+    moreSetters[key] = set;
+  });
+
   /* ---------- 4. 이력 필터 ---------- */
   var typeChips = $$("[data-filter-type]");
   var events = $$(".event[data-type]");
   var years = $$(".year");
   function applyTimeline(type) {
+    // 종류를 고르면 예전 이력도 펼쳐서, 그 종류를 빠짐없이 보여 준다
+    if (type !== "all" && moreSetters.history) moreSetters.history(true);
     events.forEach(function (ev) { ev.hidden = !(type === "all" || words(ev, "data-type").indexOf(type) !== -1); });
     years.forEach(function (y) { y.hidden = !$(".event[data-type]:not([hidden])", y); });
     typeChips.forEach(function (c) { c.setAttribute("aria-pressed", String(c.getAttribute("data-filter-type") === type)); });
@@ -125,6 +156,15 @@
   typeChips.forEach(function (c) {
     c.addEventListener("click", function () { applyTimeline(c.getAttribute("data-filter-type")); });
   });
+
+  /* ---------- 4-1. 맨 위로: 첫 화면을 지나면 보여 준다 ---------- */
+  var toTop = $("[data-to-top]");
+  var heroEl = $(".hero");
+  if (toTop && heroEl && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      toTop.classList.toggle("is-shown", !entries[0].isIntersecting);
+    }).observe(heroEl);
+  }
 
   /* ---------- 5. 기여 점 그래프 (아래 값은 data/github.json 을 못 읽을 때 쓰는 2026-11-26 값) ---------- */
   var CONTRIB = {

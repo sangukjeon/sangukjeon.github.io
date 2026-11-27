@@ -36,6 +36,8 @@
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.6 13.9-1.6 7.1 5-2.8 5 2.8-1.6-7.1"/></symbol>
   <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></symbol>
 </svg>
 
@@ -128,7 +130,7 @@
         <div>
           <p class="kicker">Projects</p>
           <h2 id="projects-title">만든 것들</h2>
-          <p class="section-desc">2026년에 만든 대표 프로젝트 8개예요. '자세히'를 누르면 화면과 기술 구성을 볼 수 있어요.</p>
+          <p class="section-desc">2026년에 만든 프로젝트 8개예요. 큰 카드 셋이 대표작이고, '자세히'를 누르면 화면과 기술 구성을 볼 수 있어요.</p>
         </div>
       </div>
 
@@ -145,7 +147,7 @@
         </div>
       </div>
 
-      <div class="featured" id="featured">
+      <div class="featured" id="featured" data-project-group>
 
         <!-- PELOVA -->
         <article class="project project--wide" data-project data-cat="tool ai" data-tech="typescript claude mcp">
@@ -193,25 +195,6 @@
           </div>
         </article>
 
-        <!-- Floe -->
-        <article class="project" data-project data-cat="ai tool" data-tech="javascript nodejs claude">
-          <div class="media">
-            <img class="desk" src="assets/img/floe-workspace.webp" width="1440" height="900" loading="lazy" alt="Floe 작업실: 위에는 1~8단계 지도, 아래에는 지금 단계의 퀘스트, 오른쪽에서 플로로가 안내">
-          </div>
-          <div class="project-body">
-            <p class="project-meta"><span>2026.11</span><span>아이디어 경진대회 팀</span><span>본선 발표</span></p>
-            <h3>Floe <span class="tagline">AI에게 맡겨도, 끝까지 만드는 건 나</span></h3>
-            <p class="desc">AI에게 코드를 맡기는 사람이 끝까지 만들고·이해하고·배움을 쌓도록 길을 안내하는 데스크톱 앱이에요. 길잡이 물범 플로로가 1~8단계를 함께 걸어요.</p>
-            <span class="badge"><svg class="icon" aria-hidden="true"><use href="#i-award"/></svg>우수상 · 2026 대전 창업 One 클럽 AI 바이브코딩 아이디어 경진대회</span>
-            <ul class="tags" aria-label="기술"><li>Electron</li><li>JavaScript</li><li>Node.js</li><li>Claude</li></ul>
-            <div class="links">
-              <a class="link" href="https://github.com/2026-Codyssey-Final-Proj/Final-Proj" target="_blank" rel="noopener">저장소 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              <a class="link" href="https://2026-codyssey-final-proj.github.io/Floe-open-index/" target="_blank" rel="noopener">발표 덱 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              <button class="link" type="button" data-open="d-floe">자세히 <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
-            </div>
-          </div>
-        </article>
-
         <!-- 감정 일기장 -->
         <article class="project" data-project data-cat="web ai" data-tech="javascript python fastapi supabase postgresql">
           <div class="media media--trio">
@@ -232,18 +215,42 @@
             </div>
           </div>
         </article>
+      </div>
 
-        <!-- 코디세이 Q&A -->
-        <article class="project" data-project data-cat="web" data-tech="javascript html css">
-          <div class="media media--combo">
-            <img class="desk" src="assets/img/qna-home.webp" width="1280" height="1100" loading="lazy" alt="코디세이 Q&amp;A 허브 PC 화면: 새소식 카드와 공지 목록">
-            <img class="phone" src="assets/img/qna-chat.webp" width="390" height="780" loading="lazy" alt="안내 챗봇 휴대폰 화면">
+      <div class="more-projects" data-project-group>
+        <div class="group-head">
+          <h3>다른 프로젝트</h3>
+          <p>누르면 '자세히' 창에서 화면과 기술 구성을 볼 수 있어요.</p>
+        </div>
+        <div class="compact-grid">
+
+        <!-- Floe -->
+        <article class="project project--compact" data-project data-cat="ai tool" data-tech="javascript nodejs claude">
+          <div class="media media--thumb">
+            <img src="assets/img/floe-workspace.webp" width="1440" height="900" loading="lazy" alt="Floe 작업실: 위에는 1~8단계 지도, 아래에는 지금 단계의 퀘스트, 오른쪽에서 플로로가 안내">
           </div>
           <div class="project-body">
-            <p class="project-meta"><span>2026.11</span><span>2인</span><span>교육생 비공식 프로젝트</span></p>
+            <p class="project-meta"><span>2026.11</span><span>아이디어 경진대회 팀</span></p>
+            <h3>Floe <span class="tagline">AI에게 맡겨도, 끝까지 만드는 건 나</span></h3>
+            <p class="desc">AI에게 코드를 맡기는 사람이 끝까지 만들고·이해하고·배움을 쌓도록 길을 안내하는 데스크톱 앱이에요.</p>
+            <span class="badge"><svg class="icon" aria-hidden="true"><use href="#i-award"/></svg>우수상 · 2026 대전 창업 One 클럽 AI 바이브코딩 아이디어 경진대회</span>
+            <div class="links">
+              <a class="link" href="https://github.com/2026-Codyssey-Final-Proj/Final-Proj" target="_blank" rel="noopener">저장소 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="link" href="https://2026-codyssey-final-proj.github.io/Floe-open-index/" target="_blank" rel="noopener">발표 덱 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <button class="link" type="button" data-open="d-floe">자세히 <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 코디세이 Q&A -->
+        <article class="project project--compact" data-project data-cat="web" data-tech="javascript html css">
+          <div class="media media--thumb">
+            <img src="assets/img/qna-home.webp" width="1280" height="1100" loading="lazy" alt="코디세이 Q&amp;A 허브 PC 화면: 새소식 카드와 공지 목록">
+          </div>
+          <div class="project-body">
+            <p class="project-meta"><span>2026.11</span><span>2인</span></p>
             <h3>코디세이 Q&amp;A 허브 <span class="tagline">디스코드에 묻기 전에, 먼저 찾아보세요</span></h3>
             <p class="desc">대전 코디세이 AI 올인원 1기 공지 25건과 그 안에서 묻고 답한 83개를 분류·검색·챗봇으로 찾게 정리했어요.</p>
-            <ul class="tags" aria-label="기술"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>PWA</li></ul>
             <div class="links">
               <a class="link" href="https://sangukjeon.github.io/Codyssey_QnA/" target="_blank" rel="noopener">사이트 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
               <a class="link" href="https://github.com/sangukjeon/Codyssey_QnA" target="_blank" rel="noopener">저장소 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -253,16 +260,14 @@
         </article>
 
         <!-- 우송대 학식 -->
-        <article class="project" data-project data-cat="web tool" data-tech="javascript nodejs githubactions html css">
-          <div class="media media--combo">
-            <img class="desk" src="assets/img/meal-desktop.webp" width="1280" height="884" loading="lazy" alt="우송대 오늘의 학식 PC 화면: 날짜와 식당 탭, 메뉴">
-            <img class="phone" src="assets/img/meal-mobile-dark.webp" width="390" height="844" loading="lazy" alt="학식 웹 휴대폰 다크 모드">
+        <article class="project project--compact" data-project data-cat="web tool" data-tech="javascript nodejs githubactions html css">
+          <div class="media media--thumb">
+            <img src="assets/img/meal-desktop.webp" width="1280" height="884" loading="lazy" alt="우송대 오늘의 학식 PC 화면: 날짜와 식당 탭, 메뉴">
           </div>
           <div class="project-body">
-            <p class="project-meta"><span>2026.11</span><span>1인</span><span>웹 + 공개 API</span></p>
+            <p class="project-meta"><span>2026.11</span><span>1인</span></p>
             <h3>우송대 오늘의 학식 <span class="tagline">서버 없이 돌아가는 학식 웹과 API</span></h3>
-            <p class="desc">GitHub Actions가 하루 네 번 학교 홈페이지에서 식단을 모아 JSON으로 저장하고, GitHub Pages가 누구나 쓰는 API로 제공해요.</p>
-            <ul class="tags" aria-label="기술"><li>JavaScript</li><li>Node.js</li><li>GitHub Actions</li><li>GitHub Pages</li></ul>
+            <p class="desc">GitHub Actions가 하루 네 번 학교 홈페이지에서 식단을 모으고, GitHub Pages가 누구나 쓰는 API로 제공해요.</p>
             <div class="links">
               <a class="link" href="https://www.wsumc.team/" target="_blank" rel="noopener">wsumc.team <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
               <a class="link" href="https://github.com/sangukjeon/wsu-meal-api" target="_blank" rel="noopener">API 저장소 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -272,16 +277,14 @@
         </article>
 
         <!-- 윤상문고 -->
-        <article class="project" data-project data-cat="web study" data-tech="java jsp mysql supabase postgresql javascript">
-          <div class="media media--combo">
-            <img class="desk" src="assets/img/book-home.webp" width="1280" height="1000" loading="lazy" alt="윤상문고 첫 화면: 추천 도서와 이번 주 베스트">
-            <img class="phone" src="assets/img/book-mobile-dark.webp" width="390" height="844" loading="lazy" alt="윤상문고 휴대폰 다크 모드 도서 목록">
+        <article class="project project--compact" data-project data-cat="web study" data-tech="java jsp mysql supabase postgresql javascript">
+          <div class="media media--thumb">
+            <img src="assets/img/book-home.webp" width="1280" height="1000" loading="lazy" alt="윤상문고 첫 화면: 추천 도서와 이번 주 베스트">
           </div>
           <div class="project-body">
-            <p class="project-meta"><span>2026.11</span><span>팀 과제</span><span>웹 프로그래밍</span></p>
+            <p class="project-meta"><span>2026.11</span><span>팀 과제</span></p>
             <h3>윤상문고 BookMarketWeb <span class="tagline">Swing 서점을 웹 서점으로</span></h3>
-            <p class="desc">교재의 Java Swing 서점을 Tomcat 위의 JSP/Servlet MVC 웹 서점으로 옮기고, 장바구니·쿠폰·주문·관리자·소셜 로그인까지 보완했어요.</p>
-            <ul class="tags" aria-label="기술"><li>Java 17</li><li>JSP/Servlet</li><li>Tomcat 10.1</li><li>Supabase · MySQL</li></ul>
+            <p class="desc">교재의 Java Swing 서점을 JSP/Servlet MVC 웹 서점으로 옮기고, 장바구니·쿠폰·주문·관리자·소셜 로그인까지 보완했어요.</p>
             <div class="links">
               <a class="link" href="https://github.com/sangukjeon/BookMarketWeb" target="_blank" rel="noopener">저장소 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
               <button class="link" type="button" data-open="d-book">자세히 <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
@@ -290,15 +293,14 @@
         </article>
 
         <!-- AI TrustMark -->
-        <article class="project project--wide project--flip" data-project data-cat="web ai" data-tech="solidity html css javascript">
-          <div class="media">
-            <img class="desk" src="assets/img/trustmark.webp" width="800" height="506" loading="lazy" alt="AI TrustMark 첫 화면: AI 서비스의 신뢰를 블록체인으로 증명합니다">
+        <article class="project project--compact" data-project data-cat="web ai" data-tech="solidity html css javascript">
+          <div class="media media--thumb">
+            <img src="assets/img/trustmark.webp" width="800" height="506" loading="lazy" alt="AI TrustMark 첫 화면: AI 서비스의 신뢰를 블록체인으로 증명합니다">
           </div>
           <div class="project-body">
-            <p class="project-meta"><span>2026.09</span><span>해커톤 참가팀</span><span>블록체인 · AI</span></p>
+            <p class="project-meta"><span>2026.09</span><span>해커톤 참가팀</span></p>
             <h3>AI TrustMark <span class="tagline">AI 답변의 신뢰를 블록체인으로 증명</span></h3>
-            <p class="desc">고영향 AI 서비스의 답변 정확성을 독립 감사관이 채점하고, 결과와 근거를 블록체인에 고정해 인증 마크로 공개하는 플랫폼이에요.</p>
-            <ul class="tags" aria-label="기술"><li>Solidity 0.8.24</li><li>Hardhat</li><li>HTML · CSS · JS</li></ul>
+            <p class="desc">고영향 AI 서비스의 답변 정확성을 독립 감사관이 채점하고, 결과와 근거를 블록체인에 고정해 인증 마크로 공개해요.</p>
             <div class="links">
               <a class="link" href="https://sangukjeon.github.io/AI_TrustMark/" target="_blank" rel="noopener">데모 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
               <a class="link" href="https://github.com/sangukjeon/AI_TrustMark" target="_blank" rel="noopener">저장소 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -306,9 +308,10 @@
             </div>
           </div>
         </article>
-
-        <p class="empty" id="featured-empty" hidden>이 조건에 맞는 프로젝트는 없어요.</p>
+        </div>
       </div>
+
+      <p class="empty" id="featured-empty" hidden>이 조건에 맞는 프로젝트는 없어요.</p>
     </div>
   </section>
 
@@ -347,7 +350,7 @@
             <dt>조치</dt><dd>장바구니를 세션마다 따로 두었어요.</dd>
           </dl>
         </li>
-        <li class="debug">
+        <li class="debug" data-more="debug">
           <p class="debug-meta"><span>#04</span><a class="link" href="https://github.com/sangukjeon/BookMarketWeb" target="_blank" rel="noopener">윤상문고</a></p>
           <h3>같은 책이 겹쳐 나오고, 전화번호 앞 0이 사라졌어요</h3>
           <dl>
@@ -355,7 +358,7 @@
             <dt>조치</dt><dd>책 데이터는 JDBC로 DB 테이블에 옮기고, 전화번호는 VARCHAR(20) 글자로 저장해요.</dd>
           </dl>
         </li>
-        <li class="debug">
+        <li class="debug" data-more="debug">
           <p class="debug-meta"><span>#05</span><a class="link" href="https://github.com/sangukjeon/wsu-meal-api" target="_blank" rel="noopener">우송대 학식 API</a></p>
           <h3>학교 사이트에서 식단을 못 가져오는 날이 있어요</h3>
           <dl>
@@ -363,7 +366,7 @@
             <dt>조치</dt><dd>크롤링이 실패하면 기존 파일을 그대로 두고 워크플로만 실패하게 했어요. GitHub이 알림 메일을 보내 줘서 바로 알아요. 내용이 같으면 파일을 다시 쓰지 않아, 식단이 바뀐 날만 커밋이 생겨요.</dd>
           </dl>
         </li>
-        <li class="debug">
+        <li class="debug" data-more="debug">
           <p class="debug-meta"><span>#06</span><a class="link" href="https://github.com/sangukjeon/AI_TrustMark" target="_blank" rel="noopener">AI TrustMark</a></p>
           <h3>채점용 정답이 돌고 돌다 새어 나갈 수 있어요</h3>
           <dl>
@@ -372,6 +375,7 @@
           </dl>
         </li>
       </ol>
+      <button class="more-btn" type="button" data-more-toggle="debug" aria-expanded="false" data-open-text="기록 {n}개 더 보기" data-close-text="기록 접기" hidden><span class="more-label">기록 더 보기</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
     </div>
   </section>
 
@@ -471,6 +475,7 @@
           </ol>
         </div>
 
+        <div class="older-years" id="older-years" data-more="history">
         <div class="year">
           <h3>2021</h3>
           <ol class="events">
@@ -568,7 +573,9 @@
             </figure>
           </div>
         </div>
+        </div>
       </div>
+      <button class="more-btn" type="button" data-more-toggle="history" data-count=".event" aria-controls="older-years" aria-expanded="false" data-open-text="2019 – 2021 이력 {n}개 더 보기" data-close-text="예전 이력 접기" hidden><span class="more-label">예전 이력 더 보기</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
     </div>
   </section>
 
@@ -579,85 +586,37 @@
         <div>
           <p class="kicker">Skills</p>
           <h2 id="skills-title">쓰는 기술</h2>
-          <p class="section-desc">숫자는 이 페이지에서 그 기술을 쓴 프로젝트 수예요. 누르면 해당 프로젝트만 모아 보여 줘요.</p>
+          <p class="section-desc">화면에서 서버, 운영까지 층으로 나눴어요. 칩의 숫자는 이 페이지에서 그 기술을 쓴 프로젝트 수이고, 누르면 그 프로젝트만 모아 보여 줘요.</p>
         </div>
       </div>
-      <div class="skill-groups">
-        <div class="skill-group">
-          <h3>언어 <span>Languages</span></h3>
-          <div class="chips">
-            <button class="chip" type="button" data-tech-filter="javascript" data-label="JavaScript">JavaScript <span class="count">0</span></button>
-            <button class="chip" type="button" data-tech-filter="python" data-label="Python">Python <span class="count">0</span></button>
-            <button class="chip" type="button" data-tech-filter="java" data-label="Java">Java <span class="count">0</span></button>
-            <button class="chip" type="button" data-tech-filter="typescript" data-label="TypeScript">TypeScript <span class="count">0</span></button>
-            <button class="chip" type="button" data-tech-filter="html" data-label="HTML">HTML <span class="count">0</span></button>
-            <button class="chip" type="button" data-tech-filter="css" data-label="CSS">CSS <span class="count">0</span></button>
-            <button class="chip" type="button" data-tech-filter="c" data-label="C">C <span class="count">0</span></button>
-            <button class="chip" type="button" data-tech-filter="cpp" data-label="C++">C++ <span class="count">0</span></button>
-            <button class="chip" type="button" data-tech-filter="solidity" data-label="Solidity">Solidity <span class="count">0</span></button>
-          </div>
-        </div>
-        <div class="skill-group">
-          <h3>웹 · 데이터 <span>Web &amp; Data</span></h3>
-          <div class="chips">
-            <button class="chip" type="button" data-tech-filter="react" data-label="React">React <span class="count">0</span></button>
-            <button class="chip" type="button" data-tech-filter="fastapi" data-label="FastAPI">FastAPI <span class="count">0</span></button>
-            <button class="chip" type="button" data-tech-filter="nodejs" data-label="Node.js">Node.js <span class="count">0</span></button>
-            <button class="chip" type="button" data-tech-filter="jsp" data-label="JSP/Servlet">JSP/Servlet <span class="count">0</span></button>
-            <button class="chip" type="button" data-tech-filter="postgresql" data-label="PostgreSQL">PostgreSQL <span class="count">0</span></button>
-            <button class="chip" type="button" data-tech-filter="supabase" data-label="Supabase">Supabase <span class="count">0</span></button>
-            <button class="chip" type="button" data-tech-filter="mysql" data-label="MySQL">MySQL <span class="count">0</span></button>
-            <button class="chip" type="button" data-tech-filter="vercel" data-label="Vercel">Vercel <span class="count">0</span></button>
-          </div>
-        </div>
-        <div class="skill-group">
-          <h3>하드웨어 · 인프라 <span>Hardware &amp; Infra</span></h3>
-          <div class="chips">
-            <button class="chip" type="button" data-tech-filter="arduino" data-label="Arduino">Arduino <span class="count">0</span></button>
-            <button class="chip" type="button" data-tech-filter="githubactions" data-label="GitHub Actions">GitHub Actions <span class="count">0</span></button>
-            <button class="chip" type="button" data-tech-filter="docker" data-label="Docker">Docker <span class="count">0</span></button>
-            <button class="chip" type="button" data-tech-filter="linux" data-label="Linux">Linux <span class="count">0</span></button>
-            <button class="chip" type="button" data-tech-filter="git" data-label="Git">Git <span class="count">0</span></button>
-            <button class="chip" type="button" data-tech-filter="raspberrypi" data-label="Raspberry Pi">Raspberry Pi <span class="count">0</span></button>
-            <button class="chip" type="button" data-tech-filter="proxmox" data-label="Proxmox">Proxmox <span class="count">0</span></button>
-          </div>
-        </div>
-        <div class="skill-group">
-          <h3>AI 도구 <span>AI Tools</span></h3>
-          <div class="chips">
-            <button class="chip" type="button" data-tech-filter="claude" data-label="Claude Code">Claude Code <span class="count">0</span></button>
-            <button class="chip" type="button" data-tech-filter="mcp" data-label="MCP">MCP <span class="count">0</span></button>
-          </div>
-        </div>
-      </div>
-      <p class="skills-note">점선 칩은 써 봤지만 이 페이지에 프로젝트로 올리지 않은 기술이에요.</p>
-
-      <div class="layers">
-        <div class="layers-head">
-          <h3 id="layers-title">계층별로 보면</h3>
-          <p>화면에서 서버, 운영까지. 층마다 그 기술을 실제로 쓴 프로젝트를 붙였어요.</p>
-        </div>
-        <ol class="layer-list" aria-labelledby="layers-title">
+      <ol class="layer-list" aria-labelledby="skills-title">
           <li class="layer">
             <p class="layer-no">L3</p>
-            <div class="layer-head"><h4>인프라 · 운영</h4><p>올리고, 매일 돌아가게 둬요</p></div>
-            <ul class="tags" aria-label="기술"><li>GitHub Actions</li><li>GitHub Pages</li><li>Vercel · Render · Neon</li><li>Tomcat</li></ul>
+            <div class="layer-head"><h3>인프라 · 운영</h3><p>올리고, 매일 돌아가게 둬요</p></div>
+            <div class="chips"><button class="chip" type="button" data-tech-filter="githubactions" data-label="GitHub Actions">GitHub Actions <span class="count">0</span></button><button class="chip" type="button" data-tech-filter="vercel" data-label="Vercel">Vercel <span class="count">0</span></button></div>
+            <p class="layer-also">함께 쓴 것 · GitHub Pages · Render · Neon · Tomcat</p>
             <p class="layer-proof"><span>근거</span><button class="link" type="button" data-open="d-meal">우송대 학식 API</button><button class="link" type="button" data-open="d-dotci">DOTCI 배포</button><button class="link" type="button" data-open="d-book">윤상문고</button><a class="link" href="#github">이 사이트의 GitHub 숫자</a></p>
           </li>
           <li class="layer">
             <p class="layer-no">L2</p>
-            <div class="layer-head"><h4>AI · 도구</h4><p>AI와 함께 만드는 도구를 만들어요</p></div>
-            <ul class="tags" aria-label="기술"><li>Claude Code</li><li>MCP</li><li>TypeScript</li><li>감성사전 분석</li><li>Solidity · Hardhat</li></ul>
-            <p class="layer-proof"><span>근거</span><button class="link" type="button" data-open="d-pelova">펠로바</button><button class="link" type="button" data-open="d-emotion">감정 일기장</button><button class="link" type="button" data-open="d-trustmark">AI TrustMark</button></p>
+            <div class="layer-head"><h3>AI · 도구</h3><p>AI와 함께 만드는 도구를 만들어요</p></div>
+            <div class="chips"><button class="chip" type="button" data-tech-filter="claude" data-label="Claude Code">Claude Code <span class="count">0</span></button><button class="chip" type="button" data-tech-filter="mcp" data-label="MCP">MCP <span class="count">0</span></button><button class="chip" type="button" data-tech-filter="typescript" data-label="TypeScript">TypeScript <span class="count">0</span></button><button class="chip" type="button" data-tech-filter="solidity" data-label="Solidity">Solidity <span class="count">0</span></button></div>
+            <p class="layer-also">함께 쓴 것 · Electron · KNU 감성사전 · Hardhat</p>
+            <p class="layer-proof"><span>근거</span><button class="link" type="button" data-open="d-pelova">펠로바</button><button class="link" type="button" data-open="d-floe">Floe</button><button class="link" type="button" data-open="d-emotion">감정 일기장</button><button class="link" type="button" data-open="d-trustmark">AI TrustMark</button></p>
           </li>
           <li class="layer">
             <p class="layer-no">L1</p>
-            <div class="layer-head"><h4>소프트웨어 · 웹</h4><p>화면부터 서버, DB까지</p></div>
-            <ul class="tags" aria-label="기술"><li>React 19</li><li>JavaScript</li><li>Python · FastAPI</li><li>Java · JSP/Servlet</li><li>PostgreSQL · Supabase · MySQL</li><li>PWA</li></ul>
+            <div class="layer-head"><h3>소프트웨어 · 웹</h3><p>화면부터 서버, DB까지</p></div>
+            <div class="chips"><button class="chip" type="button" data-tech-filter="javascript" data-label="JavaScript">JavaScript <span class="count">0</span></button><button class="chip" type="button" data-tech-filter="python" data-label="Python">Python <span class="count">0</span></button><button class="chip" type="button" data-tech-filter="java" data-label="Java">Java <span class="count">0</span></button><button class="chip" type="button" data-tech-filter="html" data-label="HTML">HTML <span class="count">0</span></button><button class="chip" type="button" data-tech-filter="css" data-label="CSS">CSS <span class="count">0</span></button><button class="chip" type="button" data-tech-filter="react" data-label="React">React <span class="count">0</span></button><button class="chip" type="button" data-tech-filter="fastapi" data-label="FastAPI">FastAPI <span class="count">0</span></button><button class="chip" type="button" data-tech-filter="nodejs" data-label="Node.js">Node.js <span class="count">0</span></button><button class="chip" type="button" data-tech-filter="jsp" data-label="JSP/Servlet">JSP/Servlet <span class="count">0</span></button><button class="chip" type="button" data-tech-filter="postgresql" data-label="PostgreSQL">PostgreSQL <span class="count">0</span></button><button class="chip" type="button" data-tech-filter="supabase" data-label="Supabase">Supabase <span class="count">0</span></button><button class="chip" type="button" data-tech-filter="mysql" data-label="MySQL">MySQL <span class="count">0</span></button></div>
+            <p class="layer-also">함께 쓴 것 · PWA · Web Push · Chart.js</p>
             <p class="layer-proof"><span>근거</span><button class="link" type="button" data-open="d-dotci">DOTCI</button><button class="link" type="button" data-open="d-book">윤상문고</button><button class="link" type="button" data-open="d-qna">코디세이 Q&amp;A</button><button class="link" type="button" data-open="d-emotion">감정 일기장</button></p>
           </li>
-        </ol>
-      </div>
+          <li class="layer layer--extra">
+            <p class="layer-no">—</p>
+            <div class="layer-head"><h3>그 밖에</h3><p>써 봤지만 아직 프로젝트로 올리지 않은 기술 (점선)</p></div>
+            <div class="chips"><button class="chip" type="button" data-tech-filter="c" data-label="C">C <span class="count">0</span></button><button class="chip" type="button" data-tech-filter="cpp" data-label="C++">C++ <span class="count">0</span></button><button class="chip" type="button" data-tech-filter="arduino" data-label="Arduino">Arduino <span class="count">0</span></button><button class="chip" type="button" data-tech-filter="docker" data-label="Docker">Docker <span class="count">0</span></button><button class="chip" type="button" data-tech-filter="linux" data-label="Linux">Linux <span class="count">0</span></button><button class="chip" type="button" data-tech-filter="git" data-label="Git">Git <span class="count">0</span></button><button class="chip" type="button" data-tech-filter="raspberrypi" data-label="Raspberry Pi">Raspberry Pi <span class="count">0</span></button><button class="chip" type="button" data-tech-filter="proxmox" data-label="Proxmox">Proxmox <span class="count">0</span></button></div>
+          </li>
+      </ol>
     </div>
   </section>
 
@@ -748,6 +707,8 @@
     </div>
   </section>
 </main>
+
+<a class="to-top" href="#top" data-to-top><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg><span class="sr-only">맨 위로</span></a>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
