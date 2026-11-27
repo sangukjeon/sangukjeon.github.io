@@ -9,6 +9,27 @@
   function $$(sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); }
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* ---------- 0. 줄 넘김 다듬기 ----------
+     " · " · " — " 같은 구분 기호로 줄이 시작하지 않게 앞 낱말에 붙이고,
+     "2019 – 2021" · "-2 ~ +2" 같은 범위는 한 줄에 둔다. 글자 자체는 바꾸지 않는다. */
+  var NBSP = " ", WJ = "⁠";
+  function tidy(s) {
+    return s
+      .replace(/ ([·—→]) /g, NBSP + "$1 ")
+      .replace(/(\S) ([–~]) (?=\S)/g, "$1" + NBSP + "$2" + NBSP)
+      .replace(/([^\s ⁠])·/g, "$1" + WJ + "·");
+  }
+  function tidyTree(node) {
+    var w = document.createTreeWalker(node, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        return n.parentNode.closest("script, style, code, pre, textarea") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var n, t;
+    while ((n = w.nextNode())) { t = tidy(n.nodeValue); if (t !== n.nodeValue) n.nodeValue = t; }
+  }
+  tidyTree(document.body);
+
   var store = {
     get: function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
     set: function (k, v) { try { window.localStorage.setItem(k, v); } catch (e) { /* 저장 못 해도 화면은 그대로 */ } }
@@ -78,7 +99,7 @@
     var label = [];
     if (state.cat !== "all") label.push(catNames[state.cat]);
     if (state.tech) label.push((techNames[state.tech] || state.tech) + " 사용");
-    if (statusText) statusText.textContent = (label.length ? label.join(" · ") + " — " : "") + "프로젝트 " + shown + "개";
+    if (statusText) statusText.textContent = tidy((label.length ? label.join(" · ") + " — " : "") + "프로젝트 " + shown + "개");
     if (clearBtn) clearBtn.hidden = state.cat === "all" && !state.tech;
   }
   catChips.forEach(function (c) {
@@ -125,8 +146,8 @@
     if (!targets.length || !label) return;
     var countSel = btn.getAttribute("data-count");
     var n = countSel ? targets.reduce(function (sum, t) { return sum + $$(countSel, t).length; }, 0) : targets.length;
-    var openText = (btn.getAttribute("data-open-text") || "더 보기").replace("{n}", String(n));
-    var closeText = btn.getAttribute("data-close-text") || "접기";
+    var openText = tidy((btn.getAttribute("data-open-text") || "더 보기").replace("{n}", String(n)));
+    var closeText = tidy(btn.getAttribute("data-close-text") || "접기");
     function set(open) {
       targets.forEach(function (t) { t.hidden = !open; });
       btn.setAttribute("aria-expanded", String(open));
@@ -286,7 +307,7 @@
       var pct = document.createElement("b");
       pct.textContent = l.pct + "%";
       li.appendChild(dot);
-      li.appendChild(document.createTextNode(l.name + (l.names && l.names.length ? " (" + l.names.join(" · ") + ")" : "")));
+      li.appendChild(document.createTextNode(tidy(l.name + (l.names && l.names.length ? " (" + l.names.join(" · ") + ")" : ""))));
       li.appendChild(pct);
       list.appendChild(li);
     });
@@ -305,7 +326,7 @@
     setText('[data-gh="total"]', s.total);
     if (j.publicRepos) setText('[data-gh="repos"]', j.publicRepos);
     if (j.sinceYear) setText('[data-gh="since"]', j.sinceYear);
-    setText("#gh-range", start.getFullYear() + "." + pad(start.getMonth() + 1) + " – " + end.getFullYear() + "." + pad(end.getMonth() + 1) + " 기여");
+    setText("#gh-range", tidy(start.getFullYear() + "." + pad(start.getMonth() + 1) + " – " + end.getFullYear() + "." + pad(end.getMonth() + 1) + " 기여"));
     renderCaption(s);
     if (Array.isArray(j.languages)) renderLanguages(j.languages);
     if (j.updated) setText("#gh-updated", j.updated);

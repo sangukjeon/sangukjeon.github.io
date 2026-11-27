@@ -68,7 +68,7 @@ def make_font() -> None:
 
     chars = set(site_text())
     chars |= {chr(c) for c in range(0x20, 0x7F)}  # 영문 · 숫자 · 기호 전부
-    chars |= set("·–—…“”‘’→←↑↓×°%₩")
+    chars |= set("·–—…“”‘’→←↑↓×°%₩ ⁠")  # app.js가 줄 넘김용으로 넣는 붙임 공백 · 붙임 기호
     hangul = sum(1 for c in chars if "가" <= c <= "힣")
 
     font = TTFont(src)
