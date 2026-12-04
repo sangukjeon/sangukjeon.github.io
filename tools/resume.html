@@ -36,7 +36,7 @@ li { display: grid; grid-template-columns: 19mm 1fr; gap: 0 3mm; }
 .proj .name { font-weight: 700; }
 .proj .name span { display: block; font-weight: 500; font-size: 9pt; color: var(--sub); white-space: nowrap; }
 .tech { color: var(--sub); font-size: 9.5pt; }
-.skills li { grid-template-columns: 35mm 1fr; }
+.skills li { grid-template-columns: 31mm 1fr; }
 .skills .name { font-weight: 700; }
 footer { margin-top: auto; padding-top: 2.5mm; border-top: 1px solid var(--line); display: flex; justify-content: space-between; color: var(--sub); font-size: 9pt; }
 </style>
@@ -62,7 +62,6 @@ footer { margin-top: auto; padding-top: 2.5mm; border-top: 1px solid var(--line)
       <li><span class="when">2026.03 –</span><span class="what"><b>우송대학교</b> 26학번</span></li>
       <li><span class="when">2026.11 –</span><span class="what"><b>대전 코디세이 AI 올인원 1기</b> <span class="s">입학연수 · Python, Git, Linux, Docker</span></span></li>
       <li><span class="when">2026 여름</span><span class="what"><b>북경이공대학교 여름학기 수료</b> <span class="s">Beijing Institute of Technology · 중국 베이징</span></span></li>
-      <li><span class="when">2021</span><span class="what">KAIST 사이버영재교육 C 언어 1레벨 수료</span></li>
     </ul>
   </section>
 
@@ -73,6 +72,7 @@ footer { margin-top: auto; padding-top: 2.5mm; border-top: 1px solid var(--line)
       <li><span class="when">2026.11.12</span><span class="what"><span class="prize">우수상</span> · 2026 대전 창업 One 클럽 AI 바이브코딩 아이디어 경진대회 <span class="s">한남대학교 · Floe</span></span></li>
       <li><span class="when">2026 상반기</span><span class="what"><span class="prize">단정상(2등)</span> · SW중심대학 오픈소스 AI·SW활용 경진대회 <span class="s">우송대학교 · 감정 일기장</span></span></li>
       <li><span class="when">2026.11.27</span><span class="what"><span class="prize">단정상(2등)</span> · 2026 제2회 AI·SW창업 아이디어 경진대회 <span class="s">우송대학교 · 펠로바</span></span></li>
+      <li><span class="when">2026.12.04</span><span class="what"><span class="prize">단정상(2등)</span> · 2026 하반기 SW중심대학 오픈소스 AI·SW활용 경진대회 <span class="s">우송대학교 · DOTCI</span></span></li>
     </ul>
   </section>
 
@@ -80,7 +80,7 @@ footer { margin-top: auto; padding-top: 2.5mm; border-top: 1px solid var(--line)
     <h2>프로젝트</h2>
     <ul>
       <li><span class="name">펠로바 PELOVA<span>2026 · 기획·디자인·개발</span></span><span class="what">코드를 몰라도 AI와 함께 앱을 만드는 데스크톱 AI IDE. 디자인 기준과 보안 점검을 기본으로 둬요. <span class="tech">TypeScript · Claude Code · MCP · pelova.kr</span></span></li>
-      <li><span class="name">DOTCI<span>2026.11 · 3인 팀 총괄·개발</span></span><span class="what">캠퍼스의 그 장소에 도착해야 쪽지가 열리는 위치 기반 웹 서비스. 잠긴 쪽지는 서버가 본문을 보내지 않아요. <span class="tech">React 19 · FastAPI · PostgreSQL · pytest 41개</span></span></li>
+      <li><span class="name">DOTCI<span>2026.11 · 총괄·개발·발표</span></span><span class="what">캠퍼스의 그 장소에 도착해야 쪽지가 열리는 위치 기반 웹 서비스. 잠긴 쪽지는 서버가 본문을 보내지 않아요. <span class="tech">React 19 · FastAPI · PostgreSQL · pytest 41개</span></span></li>
       <li><span class="name">Floe<span>2026.11 · 본선 발표</span></span><span class="what">AI에게 코드를 맡기는 사람이 끝까지 만들도록 길을 안내하는 데스크톱 앱. 본선 발표 구성과 예상 질문을 맡았어요. <span class="tech">Electron · Node.js · Claude</span></span></li>
       <li><span class="name">콜패스 CallPass<span>2026.11 · 경진대회 MVP</span></span><span class="what">AI 비서가 매장에 건 예약 전화를 받아 응대하고, AI가 요청한 행동은 정책 엔진이 판정하는 웹앱. <span class="tech">Next.js · Supabase · Gemini</span></span></li>
       <li><span class="name">감정 일기장<span>2026 상반기 · 프로토타입</span></span><span class="what">일기를 KNU 한국어 감성사전으로 다섯 감정 점수로 나눠 보여 주는 소셜 일기 웹앱. <span class="tech">JavaScript · FastAPI · Supabase</span></span></li>
@@ -95,8 +95,8 @@ footer { margin-top: auto; padding-top: 2.5mm; border-top: 1px solid var(--line)
     <h2>기술</h2>
     <ul>
       <li><span class="name">언어</span><span>JavaScript · Python · Java · TypeScript · HTML · CSS · C · C++ · Solidity</span></li>
-      <li><span class="name">웹 · 데이터</span><span>React · FastAPI · Node.js · JSP/Servlet · PostgreSQL · Supabase · MySQL · Vercel</span></li>
-      <li><span class="name">하드웨어 · 인프라</span><span>Arduino · Raspberry Pi · Linux · Docker · GitHub Actions · Git · Proxmox</span></li>
+      <li><span class="name">웹·데이터</span><span>React · FastAPI · Node.js · JSP/Servlet · PostgreSQL · Supabase · MySQL · Vercel</span></li>
+      <li><span class="name">하드웨어·인프라</span><span>Arduino · Raspberry Pi · Linux · Docker · GitHub Actions · Git · Proxmox</span></li>
       <li><span class="name">AI 도구</span><span>Claude Code · MCP</span></li>
     </ul>
   </section>
@@ -106,11 +106,10 @@ footer { margin-top: auto; padding-top: 2.5mm; border-top: 1px solid var(--line)
     <ul>
       <li><span class="when">2026.11.05</span><span class="what">컴퓨터공학전공 학술제 DOTCI 출품 <span class="s">총괄·개발</span></span></li>
       <li><span class="when">2026.09</span><span class="what">WEB3 시대의 블록체인AI 융합해커톤 참가 <span class="s">충남대학교 · AI TrustMark</span></span></li>
-      <li><span class="when">2019 – 21</span><span class="what">몽실학교 메이커(심화) 아두이노 작품 제작 · 삼성 주니어 SW 창작대회 참가(2021)</span></li>
     </ul>
   </section>
 
-  <footer><span>포트폴리오 · 화면과 자세한 기록 → sangukjeon.github.io</span><span>2026.11</span></footer>
+  <footer><span>포트폴리오 · 화면과 자세한 기록 → sangukjeon.github.io</span><span>2026.12</span></footer>
 </div>
 </body>
 </html>

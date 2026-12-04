@@ -370,12 +370,12 @@ h2 { font-size: var(--fs-h2); line-height: 1.25; font-weight: 800; letter-spacin
 .awards-head, .group-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 20px; }
 .awards-head h3, .group-head h3 { font-size: 1.375rem; letter-spacing: -0.02em; margin: 0; }
 .awards-head p, .group-head p { margin: 0; color: var(--sub); font-size: 0.875rem; }
-.award-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--text); border-bottom: 1px solid var(--line); }
+.award-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--text); border-bottom: 1px solid var(--line); }
 .award { display: grid; align-content: start; gap: 6px; padding: 20px 24px 24px 0; min-width: 0; }
 .award + .award { padding-left: 24px; border-left: 1px solid var(--line); }
 .award p { margin: 0; }
 .award-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--sub); font-variant-numeric: tabular-nums; }
-.award-rank { display: flex; align-items: center; gap: 10px; padding-top: 4px; font-size: clamp(1.5rem, 2.6vw, 1.875rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.25; }
+.award-rank { display: flex; align-items: center; gap: 10px; padding-top: 4px; font-size: clamp(1.375rem, 1.9vw, 1.75rem); white-space: nowrap; font-weight: 800; letter-spacing: -0.03em; line-height: 1.25; }
 .award-rank .icon { width: 0.8em; height: 0.8em; stroke-width: 2; }
 .award-name { font-weight: 600; line-height: 1.5; text-wrap: balance; }
 .award-org { font-size: var(--fs-sm); color: var(--sub); }
