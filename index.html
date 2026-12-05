@@ -130,7 +130,7 @@
         <div>
           <p class="kicker">Projects</p>
           <h2 id="projects-title">만든 것들</h2>
-          <p class="section-desc">2026년에 만든 프로젝트 9개예요. 큰 카드 셋이 대표작이고, '자세히'를 누르면 화면과 기술 구성을 볼 수 있어요.</p>
+          <p class="section-desc">2026년에 만든 프로젝트 10개예요. 큰 카드 넷이 대표작이고, '자세히'를 누르면 화면과 기술 구성을 볼 수 있어요.</p>
         </div>
       </div>
 
@@ -142,7 +142,7 @@
           <button class="chip" type="button" data-filter-cat="tool" aria-pressed="false">도구·인프라</button>
         </div>
         <div class="filter-status" aria-live="polite">
-          <span id="filter-status-text">프로젝트 8개</span>
+          <span id="filter-status-text">프로젝트 10개</span>
           <button class="link" type="button" id="filter-clear" hidden>필터 지우기</button>
         </div>
       </div>
@@ -214,6 +214,30 @@
               <a class="link" href="https://sangukjeon.github.io/emotion-diary/" target="_blank" rel="noopener">목업 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
               <a class="link" href="https://github.com/sangukjeon/emotion-diary" target="_blank" rel="noopener">저장소 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
               <button class="link" type="button" data-open="d-emotion">자세히 <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 전상욱 디자인 -->
+        <article class="project project--wide project--flip" data-project data-cat="tool" data-tech="html css javascript">
+          <div class="media media--combo">
+            <img class="desk" src="assets/img/design-light.webp" width="1280" height="860" loading="lazy" alt="전상욱 디자인 v2 견본 페이지 PC 화면: 위쪽 바에서 테마·대비·모서리를 고르고, 색 토큰마다 값과 대비를 보여 줌">
+            <img class="phone" src="assets/img/design-mobile.webp" width="780" height="1688" loading="lazy" alt="같은 견본 페이지의 휴대폰 화면">
+          </div>
+          <div class="project-body">
+            <p class="project-meta"><span>2026.12</span><span>1인</span><span>디자인 시스템</span></p>
+            <h3>전상욱 디자인 v2 <span class="tagline">내 프로젝트들이 같은 얼굴을 하도록</span></h3>
+            <p class="desc">펠로바·DOTCI·감정 일기장·코디세이 Q&amp;A·이 포트폴리오, 다섯 곳의 디자인 규칙을 하나로 모은 디자인 시스템이에요. 규칙 문서와 CSS 변수, 모든 규칙을 눌러 보는 견본 페이지로 이뤄져 있어요.</p>
+            <ul class="points">
+              <li>밝게·어둡게·무채색 테마와 고대비 모드가 같은 토큰으로 함께 바뀌어요</li>
+              <li>KRDS(정부)·토스·쏘카 디자인 문서와 비교해, 비어 있던 접근성 규칙을 채웠어요</li>
+              <li>tokens.css 한 파일을 복사하면 새 프로젝트에 바로 써요</li>
+            </ul>
+            <ul class="tags" aria-label="기술"><li>CSS 변수</li><li>WCAG 2.2 AA</li><li>다크 · 고대비</li><li>CC BY 4.0</li></ul>
+            <div class="links">
+              <a class="link" href="https://sangukjeon.github.io/sanguk-design/" target="_blank" rel="noopener">견본 페이지 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="link" href="https://github.com/sangukjeon/sanguk-design" target="_blank" rel="noopener">저장소 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <button class="link" type="button" data-open="d-design">자세히 <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
             </div>
           </div>
         </article>
@@ -989,6 +1013,56 @@
         <div class="links">
           <a class="link" href="https://sangukjeon.github.io/emotion-diary/" target="_blank" rel="noopener">목업 둘러보기 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <a class="link" href="https://github.com/sangukjeon/emotion-diary" target="_blank" rel="noopener">저장소 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="pd" id="d-design" aria-labelledby="d-design-t">
+  <div class="pd-head">
+    <div><h3 id="d-design-t">전상욱 디자인 v2</h3><p>내 프로젝트 다섯 곳의 디자인 규칙을 모은 디자인 시스템 · 규칙 문서와 견본 페이지</p></div>
+    <button class="pd-close" type="button" data-close aria-label="닫기"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="pd-body">
+    <div class="gallery">
+      <img src="assets/img/design-light.webp" width="1280" height="860" loading="lazy" alt="밝은 테마: 색 토큰마다 값과 대비">
+      <img src="assets/img/design-dark.webp" width="1280" height="860" loading="lazy" alt="어두운 테마: 부품 견본과 앱 화면 예">
+      <img src="assets/img/design-contrast.webp" width="1280" height="860" loading="lazy" alt="고대비 모드: 폼 견본, 입력창 테두리가 더 진해짐">
+      <img src="assets/img/design-mobile.webp" width="780" height="1688" loading="lazy" alt="휴대폰 화면">
+    </div>
+    <div class="pd-cols">
+      <div>
+        <div><h4>무엇을</h4><p>프로젝트마다 색·글꼴·버튼 모양이 조금씩 달라서, 펠로바·DOTCI·감정 일기장·코디세이 Q&amp;A·포트폴리오의 디자인 규칙을 뽑아 하나로 합쳤어요. 로고·마스코트처럼 서비스마다 다른 것은 빼고 디자인 규칙만 남겼어요. 규칙 문서(SANGUK-DESIGN.md)와, 같은 토큰으로 그린 견본 페이지가 함께 있어요.</p></div>
+        <div><h4>담은 것</h4>
+          <ul class="points">
+            <li>색: 회색 단계, 의미 토큰, 상태 색, 분류 색 10가지, 밝게·어둡게·무채색 테마와 고대비 모드</li>
+            <li>글꼴·문구·간격·모서리·그림자·아이콘·움직임 규칙</li>
+            <li>부품: 버튼·칩·카드·폼·알림·탭·표, 그리고 비어 있음·불러오는 중·오류 같은 상태</li>
+            <li>접근성: 글자 대비 4.5:1, 테두리·아이콘 3:1, 누르는 곳 44px, 키보드 포커스, 움직임 줄이기</li>
+            <li>v2: KRDS·토스·쏘카 디자인 문서와 비교해 폼·알림·상태·고대비 규칙을 보강</li>
+            <li>출시 전 점검표와 하지 말 것 목록</li>
+          </ul>
+        </div>
+        <pre class="code">/* tokens.css를 불러오고 토큰 이름으로만 색을 써요 */
+.card { background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--r-card); }
+.btn-primary { background: var(--primary); color: var(--on-primary); }</pre>
+      </div>
+      <div>
+        <div><h4>정보</h4>
+          <dl class="spec">
+            <dt>기간</dt><dd>2026.12</dd>
+            <dt>역할</dt><dd>1인 (규칙 정리 · 견본 페이지)</dd>
+            <dt>형식</dt><dd>Markdown 문서, CSS 변수(tokens.css), HTML 견본 페이지</dd>
+            <dt>기준</dt><dd>WCAG 2.2 AA</dd>
+            <dt>라이선스</dt><dd>CC BY 4.0 (출처를 밝히면 자유롭게)</dd>
+          </dl>
+        </div>
+        <div class="links">
+          <a class="link" href="https://sangukjeon.github.io/sanguk-design/" target="_blank" rel="noopener">견본 페이지 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="link" href="https://github.com/sangukjeon/sanguk-design" target="_blank" rel="noopener">저장소 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="link" href="https://github.com/sangukjeon/sanguk-design/blob/main/SANGUK-DESIGN.md" target="_blank" rel="noopener">규칙 문서 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
     </div>
